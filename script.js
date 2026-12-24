@@ -1,220 +1,401 @@
 
-const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => [...document.querySelectorAll(selector)];
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
 
 let content = {};
-let currentPage = 1;
 let musicPlaying = false;
-let wishIndex = 0;
 
-const totalPages = 12;
+const mediaURL = filename => {
+  if (!filename) return "";
+  return new URL(filename, document.baseURI).href;
+};
 
-async function loadContent() {
-  try {
-    const response = await fetch("content.json");
-
-    if (!response.ok) {
-      throw new Error("Could not load content.json");
-    }
-
-    content = await response.json();
-    applyContent();
-
-  } catch (error) {
-    console.error("Content loading error:", error);
-    alert("Could not load content.json. Check the filename and location.");
+function setText(id, value) {
+  const element = document.getElementById(id);
+  if (element && value !== undefined && value !== null) {
+    element.textContent = value;
   }
 }
 
-function applyContent() {
-  $$("[data-content]").forEach((element) => {
-    const key = element.dataset.content;
+function showPage(number) {
+  const target = document.getElementById(`page${number}`);
+  if (!target) return;
 
-    if (content[key]) {
-      element.textContent = content[key];
+  $$(".page").forEach(page => page.classList.remove("active"));
+  target.classList.add("active");
+
+  if (number === 5) {
+    $("#letterPaper").hidden = true;
+    $("#env").classList.remove("opened");
+  }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function loadText() {
+  const keys = [
+    "name", "intro", "welcome", "closing",
+    "h3", "memories", "h4", "story",
+    "h6", "videoText", "h7", "always",
+    "h8", "guess", "hint", "h9", "future",
+    "futureCaption", "h10", "final", "love",
+    "finale", "holidays", "h12", "end"
+  ];
+
+  keys.forEach(key => setText(key, content[key]));
+
+  ["h1", "h2"].forEach(key => {
+    const element = document.getElementById(key);
+    if (element) {
+      element.innerHTML = String(content[key] || "")
+        .split("\n")
+        .map(line => {
+          const safe = document.createElement("span");
+          safe.textContent = line;
+          return safe.outerHTML;
+        })
+        .join("<br>");
     }
   });
 
-  $("#letterText").textContent = content.letter || "";
-
-  createGallery();
-  createStory();
+  const button = $("#openButton");
+  if (button) button.textContent = content.open || "Open your gift →";
 }
 
-function createGallery() {
+function loadImages() {
+  $$("[data-img]").forEach(img => {
+    const filename = content[img.dataset.img];
+
+    if (!filename) {
+      img.hidden = true;
+      return;
+    }
+
+    img.hidden = false;
+
+    img.onerror = () => {
+      img.hidden = true;
+      console.error("Image not found:", filename);
+
+      if (img.id === "cartoonImage") {
+        setText("cartoonStatus", "Cartoon image could not be loaded.");
+      }
+    };
+
+    img.onload = () => {
+      if (img.id === "cartoonImage") setText("cartoonStatus", "");
+    };
+
+    img.src = mediaURL(filename);
+  });
+}
+
+function loadGallery() {
   const gallery = $("#gallery");
+  gallery.replaceChildren();
 
-  if (!gallery || !Array.isArray(content.gallery)) return;
+  (content.photos || []).forEach((entry, index) => {
+    const [filename, caption] = entry.split("|").map(value => value.trim());
 
-  gallery.innerHTML = "";
+    if (!filename) return;
 
-  content.gallery.forEach((item) => {
     const card = document.createElement("div");
     card.className = "photo-card";
 
     const image = document.createElement("img");
-    image.src = item.image;
-    image.alt = item.caption || "Christmas memory";
+    image.src = mediaURL(filename);
+    image.alt = caption || `Memory ${index + 1}`;
     image.loading = "lazy";
 
     image.onerror = () => {
-      console.error("Image not found:", item.image);
+      image.remove();
+      const error = document.createElement("p");
+      error.textContent = `Image not found: ${filename}`;
+      card.appendChild(error);
     };
 
-    const caption = document.createElement("span");
-    caption.textContent = item.caption || "";
+    const label = document.createElement("p");
+    label.textContent = caption || `Memory ${index + 1}`;
 
-    card.append(image, caption);
+    card.append(image, label);
     gallery.appendChild(card);
   });
 }
 
-function createStory() {
-  const storyList = $("#storyList");
+function loadList(id, items, className) {
+  const container = document.getElementById(id);
+  container.replaceChildren();
 
-  if (!storyList || !Array.isArray(content.story)) return;
-
-  storyList.innerHTML = "";
-
-  content.story.forEach((item) => {
-    const wrapper = document.createElement("div");
-    wrapper.className = "story-item";
-
-    const title = document.createElement("strong");
-    title.textContent = item.title;
-
-    const text = document.createElement("p");
-    text.textContent = item.text;
-
-    wrapper.append(title, text);
-    storyList.appendChild(wrapper);
+  (items || []).forEach(item => {
+    const element = document.createElement("div");
+    element.className = className;
+    element.textContent = item;
+    container.appendChild(element);
   });
 }
 
-function showPage(pageNumber) {
-  currentPage = Math.max(1, Math.min(totalPages, pageNumber));
+function loadLetter() {
+  const letter = $("#letter");
+  letter.replaceChildren();
 
-  $$(".page").forEach((page) => {
-    page.classList.remove("active");
+  String(content.letter || "").split("\n\n").forEach(paragraph => {
+    const p = document.createElement("p");
+    p.textContent = paragraph;
+    letter.appendChild(p);
   });
-
-  const selectedPage = $("#page" + currentPage);
-
-  if (selectedPage) {
-    selectedPage.classList.add("active");
-  }
-
-  $("#pageCount").textContent =
-    String(currentPage).padStart(2, "0") + " / " + totalPages;
-
-  $("#backButton").style.visibility =
-    currentPage === 1 ? "hidden" : "visible";
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-
-  if (currentPage !== 6) {
-    $("#memoryVideo").pause();
-  }
 }
 
-$$("[data-next]").forEach((button) => {
-  button.addEventListener("click", () => {
-    showPage(currentPage + 1);
-  });
-});
+function loadGifts() {
+  const container = $("#gifts");
+  container.replaceChildren();
 
-$("#backButton").addEventListener("click", () => {
-  showPage(currentPage - 1);
-});
+  (content.gifts || []).forEach(gift => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "gift-choice";
+    button.textContent = `🎁 ${gift}`;
 
-$("#restartButton").addEventListener("click", () => {
-  showPage(1);
-});
+    button.addEventListener("click", () => {
+      $$(".gift-choice").forEach(item => item.classList.remove("selected"));
+      button.classList.add("selected");
 
-$("#letterButton").addEventListener("click", () => {
-  $("#letterText").classList.add("revealed");
-  $("#letterButton").textContent = "Letter opened ❤️";
-});
-
-$("#wishButton").addEventListener("click", () => {
-  const wishes = content.wishes || [];
-
-  if (!wishes.length) return;
-
-  $("#wishBox").textContent =
-    wishes[wishIndex % wishes.length];
-
-  wishIndex++;
-});
-
-$$("[data-gift]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const index = Number(button.dataset.gift);
-    const gifts = content.gifts || [];
-
-    $("#giftResult").textContent =
-      gifts[index] || "A little Christmas surprise for you! ❤️";
-
-    $$(".gift").forEach((gift) => {
-      gift.style.opacity = ".55";
-      gift.style.transform = "scale(1)";
+      setText("giftResult", "A little gift from my heart, just for you. ❤️");
+      createHeartBurst();
     });
 
-    button.style.opacity = "1";
-    button.style.transform = "scale(1.08)";
+    container.appendChild(button);
   });
-});
+}
 
-const music = $("#backgroundMusic");
+function loadVideo() {
+  const video = $("#video");
 
-$("#musicButton").addEventListener("click", async () => {
-  try {
-    if (musicPlaying) {
-      music.pause();
-      musicPlaying = false;
-      $("#musicButton").textContent = "♫ Play music";
-    } else {
-      await music.play();
-      musicPlaying = true;
-      $("#musicButton").textContent = "♫ Pause music";
-    }
-  } catch (error) {
-    console.error("Music playback error:", error);
-    alert("Music could not play. Check that music.mp3 exists.");
+  if (!content.video) {
+    setText("videoStatus", "No video selected.");
+    return;
   }
-});
 
-function createSnow() {
-  const layer = $("#snowLayer");
-  const symbols = ["❄", "❅", "❆", "•"];
+  video.src = mediaURL(content.video);
 
-  for (let i = 0; i < 55; i++) {
-    const snow = document.createElement("span");
+  if (content.poster) {
+    video.poster = mediaURL(content.poster);
+  }
 
-    snow.className = "snowflake";
-    snow.textContent =
-      symbols[Math.floor(Math.random() * symbols.length)];
+  video.addEventListener("loadedmetadata", () => {
+    setText("videoStatus", "Your special video is ready. ❤️");
+  });
 
-    snow.style.left = Math.random() * 100 + "%";
-    snow.style.fontSize = 8 + Math.random() * 13 + "px";
-    snow.style.animationDuration = 7 + Math.random() * 12 + "s";
-    snow.style.animationDelay = Math.random() * -15 + "s";
+  video.addEventListener("error", () => {
+    setText("videoStatus", "Video could not be loaded. Check video.mp4 and its format.");
+  });
 
-    layer.appendChild(snow);
+  video.load();
+}
+
+function loadMusic() {
+  const audio = $("#audio");
+
+  if (!content.music) {
+    setText("musicLabel", "No song selected");
+    return;
+  }
+
+  audio.src = mediaURL(content.music);
+  audio.load();
+
+  audio.addEventListener("error", () => {
+    setText("musicLabel", "Song file not found");
+  });
+}
+
+async function toggleMusic() {
+  const audio = $("#audio");
+
+  if (!audio || !audio.src) return;
+
+  if (musicPlaying) {
+    audio.pause();
+    musicPlaying = false;
+    setText("musicIcon", "♫");
+    setText("musicLabel", "Play music");
+    return;
+  }
+
+  try {
+    await audio.play();
+    musicPlaying = true;
+    setText("musicIcon", "❚❚");
+    setText("musicLabel", "Pause music");
+  } catch (error) {
+    console.error(error);
+    setText("musicLabel", "Tap to try again");
   }
 }
 
-$("#cartoonImage").addEventListener("error", () => {
-  console.error("cartoon-couple.png could not be found.");
-});
+function openLetter() {
+  const envelope = $("#env");
+  const paper = $("#letterPaper");
 
-$("#memoryVideo").addEventListener("error", () => {
-  console.error("video.mp4 could not be played. Check the video format.");
-});
+  envelope.classList.add("opened");
+  paper.hidden = false;
+  paper.classList.add("show");
 
-createSnow();
-loadContent();
-showPage(1);
+  createHeartBurst();
+
+  setTimeout(() => {
+    paper.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 150);
+}
+
+function setupNavigation() {
+  $$("[data-next]").forEach(button => {
+    button.addEventListener("click", () => {
+      const next = Number(button.dataset.next);
+      if (next >= 1 && next <= 12) showPage(next);
+    });
+  });
+}
+
+function setupAnswers() {
+  $("#yesButton").addEventListener("click", () => {
+    setText("answerResult", content.yes || "Thank you. ❤️");
+    createHeartBurst();
+  });
+
+  $("#maybeButton").addEventListener("click", () => {
+    setText("answerResult", content.maybe || "Take all the time you need. ♡");
+  });
+
+  $("#skipButton").addEventListener("click", () => {
+    setText("answerResult", content.skip || "No answer needed. ♡");
+  });
+}
+
+function createHeartBurst() {
+  const symbols = ["❤️", "💕", "💗", "♡", "✨"];
+
+  for (let i = 0; i < 14; i++) {
+    const heart = document.createElement("span");
+    heart.className = "floating-heart";
+    heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left = `${35 + Math.random() * 30}%`;
+    heart.style.top = `${45 + Math.random() * 20}%`;
+
+    heart.style.setProperty("--drift", `${(Math.random() - .5) * 260}px`);
+    heart.style.setProperty("--duration", `${1.8 + Math.random() * 1.5}s`);
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3500);
+  }
+}
+
+function setupCanvas() {
+  const canvas = $("#sky");
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  let width = 0;
+  let height = 0;
+  let particles = [];
+  let animationId;
+
+  function resize() {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    particles = Array.from({ length: 40 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      radius: Math.random() * 2 + .5,
+      speed: Math.random() * .5 + .15,
+      alpha: Math.random() * .6 + .2
+    }));
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+
+    particles.forEach(particle => {
+      particle.y -= particle.speed;
+
+      if (particle.y < -5) {
+        particle.y = height + 5;
+        particle.x = Math.random() * width;
+      }
+
+      ctx.beginPath();
+      ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,220,160,${particle.alpha})`;
+      ctx.fill();
+    });
+
+    animationId = requestAnimationFrame(animate);
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+  animate();
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      cancelAnimationFrame(animationId);
+    } else {
+      animate();
+    }
+  });
+}
+
+async function startWebsite() {
+  try {
+    const response = await fetch(mediaURL("content.json"), {
+      cache: "no-cache"
+    });
+
+    if (!response.ok) {
+      throw new Error(`Content loading error: ${response.status}`);
+    }
+
+    content = await response.json();
+
+    loadText();
+    loadImages();
+    loadGallery();
+    loadList("timeline", content.timeline, "timeline-item");
+    loadList("fun", content.fun, "wish-item");
+    loadLetter();
+    loadGifts();
+    loadVideo();
+    loadMusic();
+
+    setupNavigation();
+    setupAnswers();
+
+    $("#music").addEventListener("click", toggleMusic);
+    $("#env").addEventListener("click", openLetter);
+
+    showPage(1);
+    setupCanvas();
+
+  } catch (error) {
+    console.error(error);
+
+    const message = document.createElement("p");
+    message.textContent = "Website content could not load. Check content.json and refresh.";
+    message.style.cssText =
+      "position:fixed;bottom:10px;left:10px;right:10px;background:#8c1836;padding:15px;color:white;z-index:999;border-radius:10px";
+
+    document.body.appendChild(message);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", startWebsite);
