@@ -1,3 +1,4 @@
+
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 
@@ -8,7 +9,6 @@ let wishIndex = 0;
 
 const totalPages = 12;
 
-// Load the website content
 async function loadContent() {
   try {
     const response = await fetch("content.json");
@@ -19,13 +19,13 @@ async function loadContent() {
 
     content = await response.json();
     applyContent();
+
   } catch (error) {
     console.error("Content loading error:", error);
-    alert("Could not load content.json. Please check the file name and location.");
+    alert("Could not load content.json. Check the filename and location.");
   }
 }
 
-// Apply text from content.json
 function applyContent() {
   $$("[data-content]").forEach((element) => {
     const key = element.dataset.content;
@@ -41,7 +41,6 @@ function applyContent() {
   createStory();
 }
 
-// Create gallery
 function createGallery() {
   const gallery = $("#gallery");
 
@@ -59,7 +58,7 @@ function createGallery() {
     image.loading = "lazy";
 
     image.onerror = () => {
-      image.alt = "Image not found: " + item.image;
+      console.error("Image not found:", item.image);
     };
 
     const caption = document.createElement("span");
@@ -70,7 +69,6 @@ function createGallery() {
   });
 }
 
-// Create story timeline
 function createStory() {
   const storyList = $("#storyList");
 
@@ -93,7 +91,6 @@ function createStory() {
   });
 }
 
-// Page navigation
 function showPage(pageNumber) {
   currentPage = Math.max(1, Math.min(totalPages, pageNumber));
 
@@ -118,7 +115,6 @@ function showPage(pageNumber) {
     behavior: "smooth"
   });
 
-  // Pause video when leaving its page
   if (currentPage !== 6) {
     $("#memoryVideo").pause();
   }
@@ -138,23 +134,22 @@ $("#restartButton").addEventListener("click", () => {
   showPage(1);
 });
 
-// Letter reveal
 $("#letterButton").addEventListener("click", () => {
   $("#letterText").classList.add("revealed");
   $("#letterButton").textContent = "Letter opened ❤️";
 });
 
-// Christmas wishes
 $("#wishButton").addEventListener("click", () => {
   const wishes = content.wishes || [];
 
   if (!wishes.length) return;
 
-  $("#wishBox").textContent = wishes[wishIndex % wishes.length];
+  $("#wishBox").textContent =
+    wishes[wishIndex % wishes.length];
+
   wishIndex++;
 });
 
-// Gift game
 $$("[data-gift]").forEach((button) => {
   button.addEventListener("click", () => {
     const index = Number(button.dataset.gift);
@@ -165,6 +160,7 @@ $$("[data-gift]").forEach((button) => {
 
     $$(".gift").forEach((gift) => {
       gift.style.opacity = ".55";
+      gift.style.transform = "scale(1)";
     });
 
     button.style.opacity = "1";
@@ -172,7 +168,6 @@ $$("[data-gift]").forEach((button) => {
   });
 });
 
-// Music controls
 const music = $("#backgroundMusic");
 
 $("#musicButton").addEventListener("click", async () => {
@@ -188,11 +183,10 @@ $("#musicButton").addEventListener("click", async () => {
     }
   } catch (error) {
     console.error("Music playback error:", error);
-    alert("Music could not play. Check that music.mp3 exists in your repository.");
+    alert("Music could not play. Check that music.mp3 exists.");
   }
 });
 
-// Snowfall
 function createSnow() {
   const layer = $("#snowLayer");
   const symbols = ["❄", "❅", "❆", "•"];
@@ -201,7 +195,8 @@ function createSnow() {
     const snow = document.createElement("span");
 
     snow.className = "snowflake";
-    snow.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    snow.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
 
     snow.style.left = Math.random() * 100 + "%";
     snow.style.fontSize = 8 + Math.random() * 13 + "px";
@@ -212,17 +207,14 @@ function createSnow() {
   }
 }
 
-// Cartoon image error check
 $("#cartoonImage").addEventListener("error", () => {
   console.error("cartoon-couple.png could not be found.");
 });
 
-// Video error check
 $("#memoryVideo").addEventListener("error", () => {
-  console.error("video.mp4 could not be played. Check the video format and filename.");
+  console.error("video.mp4 could not be played. Check the video format.");
 });
 
-// Start
 createSnow();
 loadContent();
 showPage(1);
