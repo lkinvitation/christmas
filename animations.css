@@ -1,85 +1,105 @@
 
-@keyframes snowfall {
-  0% {
-    transform: translate3d(0, -30px, 0) rotate(0deg);
-  }
-  100% {
-    transform: translate3d(60px, 110vh, 0) rotate(360deg);
-  }
-}
-
-@keyframes pageEnter {
+@keyframes pageReveal {
   from {
     opacity: 0;
-    transform: translateY(18px) scale(.985);
+    transform: translateY(25px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes float {
-  0%, 100% {
     transform: translateY(0);
   }
-  50% {
-    transform: translateY(-12px);
+}
+
+.page.active .content-card,
+.page.active .hero-content,
+.page.active .section-heading,
+.page.active .letter-section {
+  animation: pageReveal .8s ease both;
+}
+
+@keyframes decorationFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.16); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.12); }
+}
+
+@keyframes heartRise {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(.5);
+  }
+  20% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), -180px) scale(1.5);
   }
 }
 
-@keyframes glow {
-  0%, 100% {
-    text-shadow: 0 0 8px #e7c47744;
-  }
-  50% {
-    text-shadow: 0 0 25px #e7c477cc;
-  }
+.floating-heart {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  font-size: 24px;
+  animation: heartRise var(--duration, 2s) ease-out forwards;
 }
 
-@keyframes twinkle {
-  0%, 100% {
-    opacity: .55;
-  }
-  50% {
-    opacity: 1;
-  }
+.cartoon-frame img {
+  animation: decorationFloat 4s ease-in-out infinite;
 }
 
-.hero-decoration,
-.ornament,
-.envelope,
-.final-tree {
-  animation: float 3s ease-in-out infinite;
+.photo-card {
+  transition: transform .3s ease, box-shadow .3s ease;
 }
 
-.hero-title span,
-.recipient {
-  animation: glow 3s ease-in-out infinite;
+.photo-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px #e9c77b33;
 }
 
-.light-string {
-  animation: twinkle 2s ease-in-out infinite;
+.primary-button {
+  animation: buttonGlow 3s ease-in-out infinite;
 }
 
-.gift {
-  animation: float 3.5s ease-in-out infinite;
+@keyframes buttonGlow {
+  0%, 100% { box-shadow: 0 8px 25px #e9c77b22; }
+  50% { box-shadow: 0 8px 30px #e9c77b66; }
 }
 
-.gift:nth-child(2) {
-  animation-delay: .4s;
+.letter-paper.show {
+  animation: pageReveal .8s ease both;
 }
 
-.gift:nth-child(3) {
-  animation-delay: .8s;
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .6;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, white 99%, transparent),
+    radial-gradient(3px 3px at 100px 150px, white 99%, transparent),
+    radial-gradient(2px 2px at 200px 80px, white 99%, transparent);
+  background-size: 250px 250px;
+  animation: snowFall 12s linear infinite;
 }
 
-@media (prefers-reduced-motion: reduce) {
+@keyframes snowFall {
+  from { background-position: 0 -250px; }
+  to { background-position: 100px 500px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
   }
 }
