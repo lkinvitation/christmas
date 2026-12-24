@@ -1,92 +1,68 @@
 
 {
-  "order": "1,2,3,4,5,6,7,8,9,10,11,12",
-  "h1": "Merry\nChristmas",
-  "name": "Baby ❤️",
-  "intro": "A special Christmas message just for you...",
-  "open": "Open your gift →",
+  "intro": "A special Christmas message, made just for you... ❤️",
 
-  "h2": "To my dearest\nBaby ❤️",
-  "welcome": "In this special Christmas season, I just want you to know...\n\nYou mean the world to me. ❤️",
-  "closing": "Merry Christmas,\nMy Love ♡",
-  "welcomePhoto": "welcome.jpg",
+  "welcomeTitle": "To my dearest baby ❤️",
 
-  "h3": "Our Beautiful Memories ♡",
-  "memories": "Every moment with you...\nis a treasure ❤️",
-  "photos": [
-    "1.jpg | A day I love",
-    "2.jpg | Us",
-    "3.jpg | That evening",
-    "4.jpg | Always"
+  "welcomeMessage": "In this special Christmas season, I wanted to create something little and meaningful for you. I hope it brings a smile to your face and reminds you that you are someone special.",
+
+  "letter": "Merry Christmas, baby! ❤️🎄\n\nI hope this Christmas brings you endless happiness, beautiful moments, and everything your heart wishes for. No matter how things are between us right now, you'll always be someone special to me. ❤️✨\n\nI know I've made a lot of mistakes this year, and I'm truly sorry for the times I hurt you, disappointed you, and made you feel anything less than special. I never wanted to be the reason for your sadness.\n\nI genuinely hope you have a beautiful Christmas filled with peace, love, happiness, and countless reasons to smile. You deserve all the beautiful things life has to offer. ❤️",
+
+  "futureMessage": "Whatever the future brings, I hope it gives you happiness, peace, good health and beautiful opportunities. Keep smiling and never stop believing in yourself. ❤️",
+
+  "finalMessage": "May your Christmas be filled with warmth, laughter, love and unforgettable moments. I hope every little wish in your heart comes true.",
+
+  "lastMessage": "Merry Christmas, baby! ❤️🎄\n\nNo matter how things are between us right now, I sincerely wish you nothing but happiness. Take care of yourself and have the most beautiful Christmas. ❤️",
+
+  "gallery": [
+    {
+      "image": "welcome.jpg",
+      "caption": "A special memory ❤️"
+    },
+    {
+      "image": "1.jpg",
+      "caption": "A moment to remember ✨"
+    },
+    {
+      "image": "2.jpg",
+      "caption": "A beautiful little memory"
+    },
+    {
+      "image": "3.jpg",
+      "caption": "Something worth remembering ❤️"
+    },
+    {
+      "image": "4.jpg",
+      "caption": "A little moment of happiness"
+    }
   ],
 
-  "h4": "Our Love Story... ♡",
-  "story": "From the day we met,\nto today, and forever...\n\nYou made my life brighter,\nhappier and more special. ❤️",
-  "timeline": [
-    "♡ We Met",
-    "♡ We Talked",
-    "🎁 We Fell in Love",
-    "∞ Forever"
+  "story": [
+    {
+      "title": "The beginning ❤️",
+      "text": "Some people enter our lives and become unforgettable."
+    },
+    {
+      "title": "Beautiful memories ✨",
+      "text": "The little moments can sometimes mean the most."
+    },
+    {
+      "title": "Today 🎄",
+      "text": "A little Christmas surprise, made with care."
+    }
   ],
 
-  "letter": "merry chrismas baby❤️🎄\n\nI hope this Christmas brings you endless happiness, beautiful moments, and everything your heart wishes for. No matter how things are between us right now, you'll always be someone special to me.\n\nik me year eke mn gdk waradi kra oyata christmas ekth epa wena dewal kre truly sorry\n\nmama hithuwa me christmas ek oyata special deyk hari krala sathutu krnna but anthime mn oyata dukak dunne\n\nso baba IM TRULY LOVES YOU AND MISS YOU SOO MUCH✨❤️\n\nmerry christmas baby✨❤️",
-
-  "h6": "A Special Video Message",
-  "videoText": "I made this little video\njust for you...\n\nBecause you mean\neverything to me. ❤️",
-  "video": "video.mp4",
-  "poster": "poster.jpg",
-
-  "h7": "A Little Fun With You ♡",
-  "fun": [
-    "Watch a Christmas movie together 🎬",
-    "Travel the world together ✈️",
-    "Grow old together ❤️",
-    "Keep loving each other forever ♡"
-  ],
-  "always": "You + Me = Always ♡",
-
-  "cartoon": "cartoon-couple.png",
-
-  "h8": "Let's Play a Little Game! ♡",
-  "guess": "Guess the Christmas Gift for Your Love! 🎁",
-  "hint": "It's something you'll really love... ♡",
   "gifts": [
-    "A warm hug, whenever you want one 🤗",
-    "A movie night, your choice 🎬",
-    "A dinner together, my treat 🍰"
+    "🎄 Your gift is a wish for endless happiness and beautiful days.",
+    "💌 Your gift is a reminder that you are truly special.",
+    "⭐ Your gift is a wish for peace, success and a bright future."
   ],
 
-  "h9": "Our Future... ♡",
-  "future": "More travels...\nMore memories...\nA lifetime together... ❤️",
-  "futurePhoto": "future.jpg",
-  "futureCaption": "Together... Forever ♡",
-
-  "h10": "Merry Christmas, Baby ❤️",
-  "final": "Thank you for being you...\n\nI hope this Christmas brings a beautiful smile to your face and happiness to your heart.\n\nNo matter how things are between us, I genuinely wish you happiness, peace, and beautiful moments.\n\nTake care of yourself and keep smiling. ❤️",
-  "love": "I Love You ❤️",
-  "finale": "With love,\nLinuka ❤️",
-  "holidays": "Merry Christmas & Happy Holidays! ♡",
-
-  "h12": "Will you forgive me? ❤️",
-  "yes": "Thank you. I'm happy you feel that way. Merry Christmas, baby ❤️",
-  "maybe": "That's completely okay. Take all the time you need. ♡",
-  "skip": "No answer needed. Thank you for seeing this. ♡",
-  "end": "Whatever your answer is, I respect your feelings. I genuinely wish you happiness. ❤️",
-
-  "music": "music.mp3",
-
-  "backgrounds": {
-    "1": "",
-    "2": "",
-    "3": "",
-    "4": "",
-    "5": "",
-    "6": "",
-    "7": "",
-    "8": "",
-    "9": "",
-    "10": "",
-    "11": "",
-    "12": ""
-  }
+  "wishes": [
+    "May your heart always find reasons to smile. ❤️",
+    "May this Christmas bring you peace and happiness. 🎄",
+    "May all your beautiful dreams come true. ✨",
+    "You deserve kindness, love and wonderful memories. 💗",
+    "May the coming year be full of beautiful opportunities. ⭐"
+  ]
 }
