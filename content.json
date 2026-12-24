@@ -1,11 +1,19 @@
+
 {
   "intro": "A special Christmas message, made just for you... ❤️",
-  "welcomeTitle": "To my dearest Krithika ❤️",
+
+  "welcomeTitle": "To my dearest baby ❤️",
+
   "welcomeMessage": "In this special Christmas season, I wanted to create something little and meaningful for you. I hope it brings a smile to your face and reminds you that you are someone special.",
+
   "letter": "Merry Christmas, baby! ❤️🎄\n\nI hope this Christmas brings you endless happiness, beautiful moments, and everything your heart wishes for. No matter how things are between us right now, you'll always be someone special to me. ❤️✨\n\nI know I've made a lot of mistakes this year, and I'm truly sorry for the times I hurt you, disappointed you, and made you feel anything less than special. I never wanted to be the reason for your sadness.\n\nI genuinely hope you have a beautiful Christmas filled with peace, love, happiness, and countless reasons to smile. You deserve all the beautiful things life has to offer. ❤️",
+
   "futureMessage": "Whatever the future brings, I hope it gives you happiness, peace, good health and beautiful opportunities. Keep smiling and never stop believing in yourself. ❤️",
+
   "finalMessage": "May your Christmas be filled with warmth, laughter, love and unforgettable moments. I hope every little wish in your heart comes true.",
-  "lastMessage": "No matter how things are between us right now, I sincerely wish you nothing but happiness. Take care of yourself and have the most beautiful Christmas. ❤️🎄",
+
+  "lastMessage": "Merry Christmas, baby! ❤️🎄\n\nNo matter how things are between us right now, I sincerely wish you nothing but happiness. Take care of yourself and have the most beautiful Christmas. ❤️",
+
   "gallery": [
     {
       "image": "welcome.jpg",
@@ -28,6 +36,7 @@
       "caption": "A little moment of happiness"
     }
   ],
+
   "story": [
     {
       "title": "The beginning ❤️",
@@ -42,11 +51,13 @@
       "text": "A little Christmas surprise, made with care."
     }
   ],
+
   "gifts": [
     "🎄 Your gift is a wish for endless happiness and beautiful days.",
     "💌 Your gift is a reminder that you are truly special.",
     "⭐ Your gift is a wish for peace, success and a bright future."
   ],
+
   "wishes": [
     "May your heart always find reasons to smile. ❤️",
     "May this Christmas bring you peace and happiness. 🎄",
